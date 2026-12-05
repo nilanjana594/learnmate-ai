@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Weak Topics | LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-mark">✦</span>
+                <span>LearnMate AI</span>
+            </div>
+
+            <p class="nav-label">LEARNING SPACE</p>
+            <a class="nav-item" href="/">▣ <span>AI Tutor</span></a>
+            <a class="nav-item active" href="/weak-topics">◈ <span>My weak topics</span></a>
+            <a class="nav-item" href="/quiz">☷ <span>Practice quiz</span></a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">PERSONAL REVISION</span>
+                    <h1>My weak topics</h1>
+                    <p class="muted">Save topics that you want to practise again.</p>
+                </div>
+            </header>
+
+            <section class="card weak-topic-card">
+                <h2>Add a topic to practise</h2>
+                <p class="muted">Choose your class and subject, then enter a topic.</p>
+
+                <div class="controls">
+                    <div class="field">
+                        <label for="classSelect">YOUR CLASS</label>
+                        <select id="classSelect">
+                            {% for n in range(1, 11) %}
+                            <option>Class {{ n }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="subjectSelect">SUBJECT</label>
+                        <select id="subjectSelect">
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>English</option>
+                            <option>History</option>
+                            <option>Geography</option>
+                            <option>Computer Studies</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="weak-input">
+                    <input id="weakTopicInput" type="text" placeholder="Enter a topic, e.g. Photosynthesis">
+                    <button id="saveWeakBtn" type="button" aria-label="Save topic">+</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR REVISION LIST</span>
+                        <h2>Saved topics</h2>
+                    </div>
+                    <span class="soft-icon">◈</span>
+                </div>
+
+                <div id="progressList" class="progress-list">
+                    <p class="empty-state">Loading your saved topics...</p>
+                </div>
+            </section>
+
+            <footer>LearnMate AI · A student project prototype · Built for ICSE Classes 1–10</footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='weak_topics.js') }}"></script>
+</body>
+</html>

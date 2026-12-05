@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Practice Quiz | LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <div>
+                    <strong>LearnMate AI</strong>
+                    <small>AI in Digital Learning</small>
+                </div>
+            </div>
+
+            <p class="nav-label">LEARNING SPACE</p>
+            <a class="nav-item" href="/">▣ <span>AI Tutor</span></a>
+            <a class="nav-item" href="/#weak-topics">◈ <span>My weak topics</span></a>
+            <a class="nav-item active" href="/quiz">☷ <span>Practice Quiz</span></a>
+
+            <div class="sidebar-note">
+                <strong>Keep learning!</strong>
+                <p>Small steps every day lead to big progress.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>ICSE learner</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">QUICK PRACTICE</span>
+                    <h1>Your Practice Quiz</h1>
+                    <p>Take your time and test your understanding.</p>
+                </div>
+                <a href="/quiz" class="secondary-button">← Back to Dashboard</a>
+            </header>
+
+            <section class="card quiz-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR SELECTED TOPIC</span>
+                        <h2 id="quizTitle">Loading quiz...</h2>
+                        <p id="quizDetails" class="muted"></p>
+                    </div>
+                </div>
+
+                <div id="quizArea">
+                    Loading your questions...
+                </div>
+            </section>
+
+            <footer>
+                LearnMate AI · A student project prototype · Built for ICSE Classes 1–10
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='quiz.js') }}"></script>
+</body>
+</html>

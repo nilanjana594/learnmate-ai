@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const classSelect = $("classSelect");
+classSelect.addEventListener("change", loadRecommendations);
 const subjectSelect = $("subjectSelect");
 const topicInput = $("topicInput");
 const chatMessages = $("chatMessages");
@@ -24,7 +25,21 @@ function loadTutorVoice() {
 loadTutorVoice();
 window.speechSynthesis.onvoiceschanged = loadTutorVoice;
 
-
+function cleanTextForSpeech(text) {
+  return text
+    .replace(/```[\s\S]*?```/g, match =>
+      match.replace(/```[\w-]*\n?/g, "").replace(/```/g, "")
+    )
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/(\d)\s*\*\s*(\d)/g, "$1 times $2")
+    .replace(/\*/g, "")
+    .replace(/(^|\n)\s*#{1,6}\s*/g, "$1")
+    .replace(/(^|\n)\s*[-+]\s+/g, "$1")
+    .replace(/_{1,2}([^_]+)_{1,2}/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 function addMessage(role, text) {
   const item = document.createElement("div");
   item.className = `message ${role}`;
@@ -34,7 +49,14 @@ function addMessage(role, text) {
   label.textContent = role === "user" ? "YOU" : "AI TUTOR";
 
   const body = document.createElement("div");
+
+if (role === "bot" && window.marked && window.DOMPurify) {
+  body.innerHTML = DOMPurify.sanitize(
+    marked.parse(text, { breaks: true })
+  );
+} else {
   body.textContent = text;
+}
 
   item.append(label, body);
 
@@ -67,8 +89,7 @@ if (role === "bot") {
 
   window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(text);
-
+const speech = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
 if (tutorVoice) {
   speech.voice = tutorVoice;
   speech.lang = tutorVoice.lang;
@@ -86,6 +107,10 @@ speech.pitch = 1.0;
   speech.onerror = () => {
     speakButton.textContent = "🔊 Read Aloud";
   };
+
+  if (window.tutorRecognition) {
+  window.tutorRecognition.stop();
+}
 
   window.speechSynthesis.speak(speech);
   speakButton.textContent = "🔊 Playing...";
@@ -150,54 +175,18 @@ addMessage("bot", data.answer + (data.mode === "Demo" ? "\n\n[Demo mode — conn
 
 $("askForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  askQuestion($("questionInput").value);
-});
-document.querySelectorAll(".suggestion").forEach(button => {
-  button.addEventListener("click", () => askQuestion(button.dataset.question));
-});
 
-async function loadProgress() {
-  const response = await fetch("/api/progress");
-  const items = await response.json();
-  const list = $("progressList");
-  list.innerHTML = "";
-  if (!items.length) {
-    list.innerHTML = '<p class="empty-state">No topics saved yet. Add one when you need more practice.</p>';
-    return;
+  if (window.tutorRecognition) {
+    window.tutorRecognition.stop();
   }
-  items.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "progress-item";
-    const info = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = item.topic;
-    const meta = document.createElement("small");
-    meta.textContent = `${item.class_name} · ${item.subject} · ${item.updated_at}`;
-    info.append(title, meta);
-    const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = item.status;
-    row.append(info, status);
-    list.appendChild(row);
-  });
-}
-$("saveWeakBtn").addEventListener("click", async () => {
-  const topic = $("weakTopicInput").value.trim();
-  if (!topic) return;
-  const response = await fetch("/api/progress", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({topic, class_name: classSelect.value, subject: subjectSelect.value, status: "Needs practice"})
-  });
-  const data = await response.json();
-  if (!response.ok) { alert(data.error || "Could not save topic."); return; }
-  $("weakTopicInput").value = "";
-  loadProgress();
+
+  askQuestion($("questionInput").value);
 });
 
 
 let quizData = [];
 
+if ($("makeQuizBtn")) {
 $("makeQuizBtn").addEventListener("click", async () => {
   const topic = topicInput.value.trim() || "General " + subjectSelect.value;
   const questionCount = Number($("questionCount").value);
@@ -244,6 +233,7 @@ $("makeQuizBtn").addEventListener("click", async () => {
     $("makeQuizBtn").disabled = false;
   }
 });
+}
 
 
 function renderQuiz() {
@@ -462,11 +452,7 @@ async function loadRecommendations() {
 }
 
 
-loadProgress();
-loadProgress();
-loadQuizHistory();
-loadQuizStats();
-loadRecommendations();
+
 
 // ===============================
 // SPEECH-TO-TEXT (MICROPHONE)
@@ -477,15 +463,21 @@ const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (SpeechRecognition) {
-  const recognition = new SpeechRecognition();
-
+const recognition = new SpeechRecognition();
+window.tutorRecognition = recognition;
   recognition.lang = "en-IN";
 recognition.continuous = true;
 recognition.interimResults = true;
 
-  micButton.addEventListener("click", () => {
+ micButton.addEventListener("click", () => {
+  try {
     recognition.start();
-  });
+  } catch (error) {
+    if (error.name !== "InvalidStateError") {
+      console.error("Microphone error:", error);
+    }
+  }
+});
 
   recognition.onresult = (event) => {
   let transcript = "";
@@ -503,13 +495,11 @@ recognition.interimResults = true;
   };
 
   recognition.onend = () => {
-    micButton.textContent = "🎤";
-    micButton.title = "Speak your question";
+micButton.textContent = "🎙️";    micButton.title = "Speak your question";
   };
 
   recognition.onerror = (event) => {
-    micButton.textContent = "🎤";
-    alert("Microphone error: " + event.error);
+micButton.textContent = "🎙️";    alert("Microphone error: " + event.error);
   };
 
 } else {

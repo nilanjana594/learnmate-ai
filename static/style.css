@@ -86,3 +86,276 @@
         font-size: 23px;
     }
 }
+/* Compact Markdown spacing in AI Tutor messages */
+.message p {
+  margin: 5px 0;
+}
+
+.message h1,
+.message h2,
+.message h3 {
+  margin: 9px 0 5px;
+  line-height: 1.3;
+}
+
+.message ul,
+.message ol {
+  margin: 5px 0;
+  padding-left: 22px;
+}
+
+.message li {
+  margin: 2px 0;
+}
+
+.message > :first-child {
+  margin-top: 0;
+}
+
+.message > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* Improved AI Tutor homepage layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.tutor-card {
+    padding: 26px;
+}
+
+.chat-messages {
+    min-height: 0;
+}
+/* =================================
+   RECOMMENDATIONS AND QUIZ HISTORY
+================================= */
+
+#recommendationsContent {
+    color: #53627a;
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+#recommendationsContent h3,
+#recommendationsContent h4 {
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    margin: 16px 0 7px;
+}
+
+#recommendationsContent p {
+    margin: 8px 0;
+}
+
+#recommendationsContent ul,
+#recommendationsContent ol {
+    padding-left: 23px;
+    margin: 7px 0 12px;
+}
+
+#recommendationsContent li {
+    margin: 5px 0;
+}
+
+#recommendationsContent strong {
+    color: var(--blue-dark);
+}
+
+#recommendationsContent .recommendation-math {
+    background: var(--pale);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--blue-dark);
+}
+
+#quizHistory {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+/* =================================
+   QUIZ HISTORY CARD ALIGNMENT
+================================= */
+
+.history-item {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+    box-shadow: 0 4px 14px rgba(36, 55, 91, 0.07);
+}
+
+.history-item h3 {
+    color: var(--ink);
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 3px 0;
+}
+
+.history-item p:nth-of-type(2) {
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+/* =================================
+   AI RECOMMENDATION SECTION HEADINGS
+================================= */
+
+#recommendationsContent h4 {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--blue-dark);
+    background: var(--pale);
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin: 20px 0 10px;
+    line-height: 1.4;
+}
+
+#recommendationsContent h4:first-child {
+    margin-top: 10px;
+}
+
+#recommendationsContent p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #53627a;
+}
+
+#recommendationsContent ul,
+#recommendationsContent ol {
+    padding-left: 25px;
+    margin: 8px 0 15px;
+}
+
+#recommendationsContent li {
+    padding-left: 2px;
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+/* =================================
+   DASHBOARD SECTION CARD SPACING
+================================= */
+
+.quiz-history-section {
+    padding: 22px 24px;
+    box-sizing: border-box;
+}
+
+.quiz-history-section .section-heading {
+    margin-bottom: 20px;
+}
+
+.quiz-history-section .eyebrow {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.quiz-history-section .section-heading h2 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .quiz-history-section {
+        padding: 18px 16px;
+    }
+}
+/* =================================
+   WEAK TOPICS PAGE CARD SPACING
+================================= */
+
+.weak-topics-page .card {
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.weak-topics-page .card > h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.weak-topics-page .card .section-heading {
+    margin-bottom: 20px;
+}
+
+.weak-topics-page .card .controls {
+    margin-top: 22px;
+}
+
+.weak-topics-page .card .weak-input {
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    .weak-topics-page .card {
+        padding: 18px 16px;
+    }
+}
+/* =================================
+   WEAK TOPICS PAGE CARD SPACING
+================================= */
+
+.weak-topic-card {
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.weak-topic-card > h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.weak-topic-card .section-heading {
+    margin-bottom: 20px;
+}
+
+.weak-topic-card .controls {
+    margin-top: 22px;
+}
+
+.weak-topic-card .weak-input {
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    .weak-topic-card {
+        padding: 18px 16px;
+    }
+}
+/* =================================
+   CONSISTENT CARD INNER SPACING
+================================= */
+
+.card {
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+    .card {
+        padding: 18px 16px;
+    }
+}

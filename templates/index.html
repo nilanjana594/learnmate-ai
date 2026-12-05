@@ -12,9 +12,7 @@
       <div class="brand"><span class="brand-icon">✦</span><div><strong>LearnMate AI</strong><small>AI in Digital Learning</small></div></div>
       <p class="nav-label">LEARNING SPACE</p>
       <a class="nav-item active" href="#tutor">▣ <span>AI Tutor</span></a>
-      <a class="nav-item" href="#weak-topics">◈ <span>My weak topics</span></a>
-      <a class="nav-item" href="#quiz">☷ <span>Practice quiz</span></a>
-      <div class="sidebar-note"><strong>Keep learning!</strong><p>Small steps every day lead to big progress.</p></div>
+<a class="nav-item" href="/weak-topics">◈ <span>My weak topics</span></a><a class="nav-item" href="/quiz">☷ <span>Practice quiz</span></a>      <div class="sidebar-note"><strong>Keep learning!</strong><p>Small steps every day lead to big progress.</p></div>
       <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>ICSE learner</small></div></div>
     </aside>
 
@@ -41,7 +39,7 @@
   <textarea id="questionInput" rows="2" placeholder="Type your question here..."></textarea>
 
   <button id="micButton" class="mic-button" type="button" title="Speak your question" aria-label="Speak your question">
-    🎤
+    🎙️
   </button>
 
   <button class="send-button" type="submit">Ask AI <span>➤</span></button>
@@ -49,105 +47,14 @@
           <p class="tiny-note">Check important answers with your textbook or teacher.</p>
         </div>
 
-        <div class="right-column">
-          <div class="card weak-card" id="weak-topics">
-            <div class="section-heading"><div><span class="eyebrow">PERSONAL REVISION</span><h2>My weak topics</h2></div><span class="soft-icon">◈</span></div>
-            <p class="muted">Save topics that you want to practise again.</p>
-            <div class="weak-input"><input id="weakTopicInput" placeholder="Enter a topic"><button id="saveWeakBtn" aria-label="Save topic">+</button></div>
-            <div id="progressList" class="progress-list"><p class="empty-state">No topics saved yet. Add one when you need more practice.</p></div>
-          </div>
-          <div class="card quiz-card" id="quiz">
-            <div class="section-heading"><div><span class="eyebrow">QUICK PRACTICE</span><h2>Test your understanding</h2></div><span class="soft-icon">☷</span></div>
-            <p class="muted">Choose how many questions you want to practise.</p>
-
-<div class="field">
-  <label for="questionCount">NUMBER OF QUESTIONS</label>
-  <select id="questionCount">
-    <option value="5">5 Questions</option>
-    <option value="10">10 Questions</option>
-    <option value="15">15 Questions</option>
-    <option value="20">20 Questions</option>
-  </select>
 </div>
+</section>
 
-<button id="makeQuizBtn" class="primary-button">
-  Generate practice quiz <span>→</span>
-</button>
-
-
-<div id="quizArea"></div>
-
-<!-- STUDENT PERFORMANCE DASHBOARD -->
-<div class="quiz-dashboard">
-
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow">YOUR PERFORMANCE</span>
-            <h2>Learning Dashboard</h2>
-        </div>
-    </div>
-
-    <div class="dashboard-grid">
-
-        <div class="dashboard-card">
-            <span class="dashboard-icon">📝</span>
-            <h3 id="totalQuizzes">0</h3>
-            <p>Quizzes Attempted</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span class="dashboard-icon">🎯</span>
-            <h3 id="averageAccuracy">0%</h3>
-            <p>Average Accuracy</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span class="dashboard-icon">🏆</span>
-            <h3 id="bestScore">0%</h3>
-            <p>Best Score</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span class="dashboard-icon">📅</span>
-            <h3 id="activeDays">0</h3>
-            <p>Active Study Days</p>
-        </div>
-
-        </div>
+<footer>LearnMate AI · A student project prototype · Built for ICSE Classes 1–10</footer>
+</main>
 </div>
-
-<!-- AI PERSONALIZED RECOMMENDATIONS -->
-<div class="quiz-history-section">
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow">AI POWERED LEARNING</span>
-            <h2>Personalised Recommendations</h2>
-        </div>
-    </div>
-
-    <div id="recommendationsContent">
-        Complete a quiz to receive personalised learning recommendations.
-    </div>
-</div>
-
-<div class="quiz-history-section">
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow">YOUR PERFORMANCE</span>
-            <h2>Quiz History</h2>
-        </div>
-    </div>
-
-    <div id="quizHistory">
-        Loading quiz history...
-    </div>
-</div>
-          </div>
-        </div>
-      </section>
-      <footer>LearnMate AI · A student project prototype · Built for ICSE Classes 1–10</footer>
-    </main>
-  </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Quiz | LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <div>
+                    <strong>LearnMate AI</strong>
+                    <small>AI in Digital Learning</small>
+                </div>
+            </div>
+
+            <p class="nav-label">LEARNING SPACE</p>
+            <a class="nav-item" href="/">▣ <span>AI Tutor</span></a>
+            <a class="nav-item" href="/weak-topics">◈ <span>My weak topics</span></a>
+            <a class="nav-item active" href="/quiz">☷ <span>Practice quiz</span></a>
+
+            <div class="sidebar-note">
+                <strong>Keep learning!</strong>
+                <p>Small steps every day lead to big progress.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>ICSE learner</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+                    <h1>Practice and improve.</h1>
+                    <p>Test your understanding and track your progress.</p>
+                </div>
+                <div class="top-pill">✦ AI-powered learning</div>
+            </header>
+
+            <section class="controls card">
+                <div class="field">
+                    <label for="classSelect">YOUR CLASS</label>
+                    <select id="classSelect">
+                        {% for n in range(1, 11) %}
+                        <option>Class {{ n }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="subjectSelect">SUBJECT</label>
+                    <select id="subjectSelect">
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>English</option>
+                        <option>History</option>
+                        <option>Geography</option>
+                        <option>Computer Studies</option>
+                    </select>
+                </div>
+
+                <div class="field topic-field">
+                    <label for="topicInput">TOPIC</label>
+                    <input id="topicInput" placeholder="e.g. Photosynthesis">
+                </div>
+            </section>
+
+            <section class="card quiz-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">QUICK PRACTICE</span>
+                        <h2>Test your understanding</h2>
+                    </div>
+                    <span class="soft-icon">☷</span>
+                </div>
+
+                <p class="muted">Choose how many questions you want to practise.</p>
+
+                <div class="field">
+                    <label for="questionCount">NUMBER OF QUESTIONS</label>
+                    <select id="questionCount">
+                        <option value="5">5 Questions</option>
+                        <option value="10">10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <button id="makeQuizBtn" class="primary-button">
+                    Generate practice quiz <span>→</span>
+                </button>
+
+                <div id="quizArea"></div>
+            </section>
+
+            <section class="card quiz-dashboard">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR PERFORMANCE</span>
+                        <h2>Learning Dashboard</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <span class="dashboard-icon">📝</span>
+                        <h3 id="totalQuizzes">0</h3>
+                        <p>Quizzes Attempted</p>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span class="dashboard-icon">🎯</span>
+                        <h3 id="averageAccuracy">0%</h3>
+                        <p>Average Accuracy</p>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span class="dashboard-icon">🏆</span>
+                        <h3 id="bestScore">0%</h3>
+                        <p>Best Score</p>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span class="dashboard-icon">📅</span>
+                        <h3 id="activeDays">0</h3>
+                        <p>Active Study Days</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card quiz-history-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">AI POWERED LEARNING</span>
+                        <h2>Personalised Recommendations</h2>
+                    </div>
+                </div>
+
+                <div id="recommendationsContent">
+                    Complete a quiz to receive personalised learning recommendations.
+                </div>
+            </section>
+
+            <section class="card quiz-history-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR PERFORMANCE</span>
+                        <h2>Quiz History</h2>
+                    </div>
+                </div>
+
+                <div id="quizHistory">Loading quiz history...</div>
+            </section>
+
+            <footer>
+                LearnMate AI · A student project prototype · Built for ICSE Classes 1–10
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='quiz.js') }}"></script>
+</body>
+</html>

@@ -135,6 +135,17 @@ def get_tutor_answer(question, class_name, subject, topic, history=None):
 @app.route("/")
 def home():
     return render_template("index.html")
+@app.route("/quiz")
+def quiz():
+    return render_template("quiz.html")
+
+
+@app.route("/quiz/questions")
+def quiz_questions():
+    return render_template("quiz_questions.html")
+@app.route("/weak-topics")
+def weak_topics():
+    return render_template("weak_topics.html")
 
 @app.route("/api/ask", methods=["POST"])
 def ask():
@@ -180,9 +191,8 @@ def progress():
         ).fetchall()
     return jsonify([dict(row) for row in rows])
 
-
 @app.route("/api/quiz", methods=["POST"])
-def quiz():
+def generate_quiz():
     data = request.get_json(silent=True) or {}
 
     class_name = (data.get("class_name") or "Class 8").strip()
